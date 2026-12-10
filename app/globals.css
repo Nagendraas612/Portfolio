@@ -545,7 +545,7 @@ button {
   animation: fadeUp .8s .5s var(--ease-out) both;
 }
 
-/* ─── WAVE SCROLL (200 frames, smooth enlargement) ─────────────────────────────────────── */
+/* ─── WAVE SCROLL (88 WebP frames, smooth enlargement) ─────────────────────────────────────── */
 .wave-scroll-container {
   position: absolute;
   left: 50%;
@@ -2044,7 +2044,9 @@ button {
   width: 100% !important;
   height: 100% !important;
   border-radius: inherit !important;
-  filter: drop-shadow(0 0 80px rgba(24, 168, 186, .35)) drop-shadow(0 0 160px rgba(45, 212, 228, .2)) !important;
+  /* Smaller glow radius: huge drop-shadows repaint the whole canvas on
+     every scroll frame and add visible lag at full-screen size. */
+  filter: drop-shadow(0 0 32px rgba(24, 168, 186, .35)) drop-shadow(0 0 64px rgba(45, 212, 228, .2)) !important;
 }
 
 /* â”€â”€ Profile reveal card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
