@@ -280,9 +280,9 @@ export default function PortfolioClient({ settings, about, profilePhotoUrl, proj
   const rafScheduledRef = useRef(false)
   const previewPosRef = useRef({ x: 0, y: 0, tx: 0, ty: 0, scale: 0.85, tScale: 0.85, rot: 0, tRot: 0 })
 
-  const FRAME_COUNT = 200
+  const FRAME_COUNT = 88
   const FRAME_PATH = '/waves/frame_'
-  const FRAME_EXT = '.jpg'
+  const FRAME_EXT = '.webp'
 
 
   /* ─── SCROLL PROGRESS ─── */
@@ -318,7 +318,18 @@ export default function PortfolioClient({ settings, about, profilePhotoUrl, proj
   const drawFrame = useCallback((idx: number) => {
     const ctx = waveCtxRef.current
     if (!ctx) return
-    const img = framesRef.current[idx]
+    // Draw the nearest loaded frame so scrubbing never shows a blank
+    // canvas while later frames are still downloading.
+    let img = framesRef.current[idx]
+    if (!img || !img.complete || !img.naturalWidth) {
+      img = undefined as unknown as HTMLImageElement
+      for (let offset = 1; offset < FRAME_COUNT; offset++) {
+        const before = framesRef.current[idx - offset]
+        const after = framesRef.current[idx + offset]
+        if (before && before.complete && before.naturalWidth) { img = before; break }
+        if (after && after.complete && after.naturalWidth) { img = after; break }
+      }
+    }
     if (!img || !img.complete || !img.naturalWidth) return
     const canvas = waveCanvasRef.current
     if (!canvas) return
@@ -418,8 +429,13 @@ export default function PortfolioClient({ settings, about, profilePhotoUrl, proj
       const canvas = waveCanvasRef.current
       if (canvas) {
         const dpr = Math.min(window.devicePixelRatio || 1, 2)
-        canvas.width = Math.round(waveW * dpr)
-        canvas.height = Math.round(waveH * dpr)
+        // Only resize the backing store when the size actually changes:
+        // assigning canvas.width on every scroll frame reallocates the
+        // bitmap and clears it, which is a major source of jank.
+        const nextW = Math.round(waveW * dpr)
+        const nextH = Math.round(waveH * dpr)
+        if (canvas.width !== nextW) canvas.width = nextW
+        if (canvas.height !== nextH) canvas.height = nextH
       }
     }
 
@@ -580,9 +596,14 @@ export default function PortfolioClient({ settings, about, profilePhotoUrl, proj
       waveCtxRef.current = waveCanvas.getContext('2d')
       resizeCanvas()
 
-      // Load frames directly to trigger browser cache in the background
+      // Preload all frames in the background. The first frames (seen at
+      // the start of the scroll) get high priority, the rest load lazily
+      // behind them; async decoding keeps the main thread free.
       for (let i = 1; i <= FRAME_COUNT; i++) {
         const img = new Image()
+        img.decoding = 'async'
+        ;(img as HTMLImageElement & { fetchPriority?: string }).fetchPriority =
+          i <= 12 ? 'high' : 'low'
         img.src = FRAME_PATH + String(i).padStart(4, '0') + FRAME_EXT
         framesRef.current.push(img)
       }
