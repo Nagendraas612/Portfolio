@@ -12,6 +12,7 @@ export const client = createClient({
   dataset,
   apiVersion,
   useCdn: true,
+  perspective: 'published',
   token: process.env.SANITY_API_TOKEN,
 })
 
