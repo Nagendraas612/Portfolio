@@ -69,7 +69,7 @@ export default function Motion() {
       const list = col.querySelector('ul') as HTMLElement | null
       if (!title || !list) return
       col.classList.add('accordion')
-      if (idx > 0) col.classList.add('closed')
+      // all categories open by default
       const plus = document.createElement('span')
       plus.className = 'accordion-plus'
       plus.textContent = '+'
