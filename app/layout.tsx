@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { client, urlFor } from '../sanity/lib/client'
 import { siteSettingsQuery } from '../sanity/lib/queries'
 import './globals.css'
+import './design.css'
 
 export async function generateMetadata(): Promise<Metadata> {
   let settings: any = null
@@ -30,6 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 import FloatingDockWrapper from '../components/FloatingDockWrapper'
+import Motion from '../components/Motion'
 import { Analytics } from '@vercel/analytics/next'
 
 export default async function RootLayout({
@@ -50,12 +52,13 @@ export default async function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,300;1,14..32,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,300;1,14..32,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&family=Yatra+One&display=swap"
           rel="stylesheet"
         />
       </head>
       <body>
         {children}
+        <Motion />
         <FloatingDockWrapper settings={settings} />
         <Analytics />
       </body>

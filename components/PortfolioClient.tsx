@@ -91,7 +91,7 @@ const FALLBACK_SETTINGS: SiteSettings = {
   title: 'Nagendra AS — Creative Developer',
   metaDescription: 'CS student specializing in AI, ML',
   heroTagline: 'I build *intelligent systems.*',
-  heroSubtitle: 'CS student · AI & ML · VVCE',
+  heroSubtitle: 'Full-Stack Developer • AI-Powered Products',
   availabilityText: 'Available for opportunities · 2026',
   email: 'nagendraas.engineer@gmail.com',
   githubUrl: 'https://github.com/Nagendraas612',
@@ -104,64 +104,64 @@ const FALLBACK_SETTINGS: SiteSettings = {
 }
 
 const FALLBACK_ABOUT: About = {
-  role: 'CS student & developer, building at the intersection of AI, automation, and thoughtful design.',
-  roleEmphasis: 'AI, automation, and thoughtful design.',
-  bio: "I care about the intersection of technical precision and real-world impact. Every project I take on — from facial recognition to exam management systems — starts with a question: how can this make someone's day measurably better? I thrive in collaborative environments and believe the best code is the code nobody has to think about.",
-  bioEmphasis: "how can this make someone's day measurably better?",
-  basedIn: 'India 🇮🇳',
+  role: 'Full-stack developer building and operating live products.',
+  roleEmphasis: 'live products.',
+  bio: "I build complete web products and run them in production — from database and payments to the interface people actually use. Right now that means Kalaa Bhadra, a live fine-art marketplace with real orders, Razorpay payments and courier shipping, and FaceFetch, an AI tool that finds your event photos from a single selfie. I care about one thing: does it work for real people?",
+  bioEmphasis: "does it work for real people?",
+  basedIn: 'Mysuru, India',
   status: 'Open to work',
   education: 'VVCE · CS',
-  focus: 'AI & ML',
+  focus: 'Full-stack & AI products',
 }
 
 const FALLBACK_PROJECTS: ProjectWithUrl[] = [
   {
-    _id: 'ff-1',
+    _id: 'kb-1',
+    title: 'Kalaa Bhadra',
+    slug: { current: 'kalaa-bhadra' },
+    orderIndex: 1,
+    type: 'Fine-Art Marketplace',
+    status: 'completed',
+    year: '2026',
+    screenshotUrl: '/assets/kalaa-bhadra.png',
+    shortDescription: 'Live fine-art marketplace for independent artists',
+    longDescription: 'I built and operate Kalaa Bhadra, a live fine-art marketplace connecting independent artists with buyers. Artists run their own studios, take custom orders, and receive 100% of their sale — with Razorpay payments and Shiprocket courier shipping handled end to end.',
+    tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Razorpay', 'Shiprocket'],
+    deployedUrl: 'https://www.kalaabhadra.com',
+    githubUrl: '',
+    impactStats: [
+      { value: 'Live', label: 'Marketplace' },
+      { value: 'Real', label: 'Orders & payments' },
+      { value: '0%', label: 'Artist commission' },
+    ],
+  },
+  {
+    _id: 'ff-2',
     title: 'FaceFetch',
     slug: { current: 'facefetch' },
-    orderIndex: 1,
+    orderIndex: 2,
     type: 'Event Tech Platform',
     status: 'completed',
     year: '2025',
     screenshotUrl: '/assets/FaceFetch.png',
     shortDescription: 'AI-powered event photo retrieval',
-    longDescription: 'AI-powered event photo retrieval. Attendees upload a selfie and instantly surface every photo of themselves from thousands of event images — using facial recognition at scale. Built for speed, accuracy, and seamless attendee UX.',
-    tags: ['Computer Vision', 'Facial Recognition', 'AI Search', 'UX Design'],
-    deployedUrl: 'https://eventai-w89h.onrender.com/',
-    githubUrl: '',
+    longDescription: 'Finds your event photos from a single selfie using face recognition — thousands of event images scanned, your photos surfaced in seconds.',
+    tags: ['FastAPI', 'Python', 'Face Recognition', 'MongoDB'],
+    deployedUrl: 'https://facefetch-ai.onrender.com/',
+    githubUrl: 'https://github.com/Nagendraas612/FaceFetch',
     impactStats: [
       { value: '1000s', label: 'Photos scanned' },
-      { value: '<2s', label: 'Retrieval time' },
+      { value: '1', label: 'Selfie to search' },
       { value: 'AI', label: 'Face matching' },
-    ],
-  },
-  {
-    _id: 'se-2',
-    title: 'AIML Exam System',
-    slug: { current: 'seating' },
-    orderIndex: 2,
-    type: 'Education Platform',
-    status: 'completed',
-    year: '2025',
-    screenshotUrl: '/assets/seating.png',
-    shortDescription: 'Full-stack examination management platform',
-    longDescription: 'Full-stack examination management platform with intelligent seating algorithms, anti-copy pattern generation, OAuth 2.0 secure authentication, and automated PDF generation. Built for academic institutions that need reliability at scale.',
-    tags: ['Workflow Automation', 'Smart Algorithms', 'Secure Auth', 'PDF Generation'],
-    deployedUrl: 'https://seating-dak2.onrender.com/',
-    githubUrl: '',
-    impactStats: [
-      { value: 'Auto', label: 'Seating logic' },
-      { value: 'OAuth', label: 'Secure login' },
-      { value: 'PDF', label: 'Auto-generated' },
     ],
   },
 ]
 
 const FALLBACK_SKILLS: SkillCategory[] = [
-  { _id: 's1', title: 'Frontend', orderIndex: 1, skills: ['HTML & CSS', 'JavaScript', 'React.js', 'Responsive Design'] },
-  { _id: 's2', title: 'AI & ML', orderIndex: 2, skills: ['Python', 'Machine Learning', 'Computer Vision', 'Data Analysis'] },
-  { _id: 's3', title: 'Backend', orderIndex: 3, skills: ['Node.js · Express', 'MongoDB', 'Java', 'REST APIs'] },
-  { _id: 's4', title: 'Tools', orderIndex: 4, skills: ['Git · GitHub', 'VS Code', 'Figma', 'Linux'] },
+  { _id: 's1', title: 'Frontend', orderIndex: 1, skills: ['Next.js', 'React.js', 'TypeScript', 'JavaScript', 'HTML & CSS', 'Responsive Design'] },
+  { _id: 's2', title: 'AI & ML', orderIndex: 2, skills: ['Python', 'Face Recognition', 'OpenCV', 'scikit-learn'] },
+  { _id: 's3', title: 'Backend', orderIndex: 3, skills: ['Node.js · Express', 'FastAPI', 'PostgreSQL', 'Prisma', 'MongoDB', 'REST APIs'] },
+  { _id: 's4', title: 'Tools', orderIndex: 4, skills: ['Git · GitHub', 'Vercel', 'Supabase', 'Render', 'VS Code', 'Figma', 'Linux'] },
 ]
 
 /* ═══════════════════════════════════════════════════════════════
@@ -255,7 +255,7 @@ export default function PortfolioClient({ settings, about, profilePhotoUrl, proj
   // State
   const [activeProject, setActiveProject] = useState<string | null>(null)
   const [detailsVisible, setDetailsVisible] = useState(false)
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(false)
   const [fadeLoader, setFadeLoader] = useState(false)
 
 
@@ -854,6 +854,7 @@ export default function PortfolioClient({ settings, about, profilePhotoUrl, proj
             <div className="wave-scroll-container" id="waveScrollContainer" ref={waveContainerRef}>
               <canvas className="wave-scroll-canvas" id="waveScrollCanvas" ref={waveCanvasRef}></canvas>
             </div>
+            <div className="hero-center-img"><img src="/assets/kalaa-bhadra.png" alt="" /></div>
             <div className="hero-profile-reveal" id="heroProfileReveal" ref={profileRevealRef}>
               <div className="ocean-cloud-bg">
                 <div className="ocean-blob ob-1"></div>
@@ -870,6 +871,11 @@ export default function PortfolioClient({ settings, about, profilePhotoUrl, proj
                   : <>I build <em>intelligent systems.</em></>
                 }
               </p>
+              <p className="hero-subtitle">{s.heroSubtitle}</p>
+              <div className="hero-ctas">
+                <a className="hero-cta hero-cta--primary" href="#section-work" onClick={(e) => handleNavClick(e, '#section-work')}>View selected work</a>
+                <a className="hero-cta" href="#section-contact" onClick={(e) => handleNavClick(e, '#section-contact')}>Get in touch</a>
+              </div>
             </div>
           </div>
         </div>
@@ -923,9 +929,14 @@ export default function PortfolioClient({ settings, about, profilePhotoUrl, proj
                 onMouseLeave={handleRowLeave}
                 onMouseMove={(e) => { previewPosRef.current.tx = e.clientX; previewPosRef.current.ty = e.clientY }}
               >
+                <div className="project-card-media">
+                  <NextImage src={proj.screenshotUrl} alt={`${proj.title} screenshot`} className="project-card-img" width={900} height={560} />
+                </div>
                 <div className="project-row-left">
                   <span className="project-row-num font-mono">{String(proj.orderIndex).padStart(2, '0')} //</span>
                   <h3 className="project-row-title font-serif">{proj.title}</h3>
+                  <p className="project-card-desc">{proj.shortDescription}</p>
+                  <div className="project-card-tags">{proj.tags?.slice(0,4).map((tag,i)=><span key={i}>{tag}</span>)}</div>
                 </div>
                 <div className="project-row-right font-mono">
                   <span className="project-row-type">{proj.type}</span>
@@ -1059,7 +1070,7 @@ export default function PortfolioClient({ settings, about, profilePhotoUrl, proj
                 <ul>
                   <li>
                     <a href={`mailto:${s.email}`} className="contact-item-link">
-                      <span>Email</span>
+                      <span>{s.email}</span>
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M7 17L17 7M17 7H7M17 7v10" /></svg>
                     </a>
                   </li>
@@ -1122,6 +1133,11 @@ export default function PortfolioClient({ settings, about, profilePhotoUrl, proj
             [ Quick Message ]
           </a>
           <span className="footer-copy label">{s.footerCopyright || `© 2026 ${s.name}`}</span>
+        </div>
+        <div className="footer-giant" aria-hidden="true">Nagendra <em>AS.</em></div>
+        <div className="footer-inner footer-inner--bottom">
+          <a href={`mailto:${s.email}`} className="footer-email">{s.email}</a>
+          <span className="footer-copy label">Mysuru, India</span>
         </div>
       </footer>
 
