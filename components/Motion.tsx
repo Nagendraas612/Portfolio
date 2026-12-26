@@ -140,8 +140,7 @@ export default function Motion() {
         last.style.opacity = String(1 - hp * 0.55)
         if (centerImg) {
           const s = 0.14 + hp * 0.86
-          centerImg.style.setProperty('--hp', String(s))
-          centerImg.style.visibility = window.scrollY > vh * 1.55 ? 'hidden' : 'visible'
+          centerImg.style.transform = `translate(-50%,-50%) scale(${s})`
           centerImg.style.clipPath = `inset(${(1-clamp01(hp*2.2))*50}% ${(1-clamp01(hp*2.2))*50}% ${(1-clamp01(hp*2.2))*50}% ${(1-clamp01(hp*2.2))*50}%)`
         }
       }
