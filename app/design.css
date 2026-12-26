@@ -238,3 +238,11 @@ button[type=submit]:hover{background:#2563eb!important;color:#fff!important}
 .footer-giant{line-height:1.12;padding-bottom:.06em;overflow:visible}
 .hero-word{line-height:1.08;padding-bottom:.05em}
 .footer-giant{margin-top:26px;margin-bottom:22px;transform:translateY(-14px)}
+
+/* Hero center image: fixed centered, full frame visible */
+.hero-center-img{position:fixed!important;left:50%!important;top:56%!important;
+  width:min(1280px,92vw)!important;aspect-ratio:16/9!important;z-index:0!important;
+  background:#f3ead9;box-shadow:0 40px 120px rgba(0,0,0,.55)}
+.hero-center-img img{object-fit:contain!important;object-position:center!important}
+.hero-center-img::after{background:linear-gradient(180deg,transparent 55%,rgba(10,10,10,.35))!important}
+.hero-center-img{transform:translate(-50%,-50%) scale(var(--hp,.14))!important;opacity:1!important}
