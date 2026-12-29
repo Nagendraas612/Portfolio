@@ -261,3 +261,21 @@ button[type=submit]:hover{background:#2563eb!important;color:#fff!important}
   .hero-word{font-size:15.8vw!important}
   .hero-cta{justify-content:center!important}
 }
+
+/* ===== Mobile gaps + preloader + peek fix ===== */
+@media(max-width:700px){
+  .motion-pre-name{font-size:11.5vw!important;flex-wrap:wrap;justify-content:center;text-align:center;padding:0 16px}
+  .motion-preloader.invert .motion-pre-name{gap:.35em;transform:scale(1.08) translateY(3vh)}
+  .motion-pre-greet{text-align:center}
+  .hero{min-height:100svh!important;padding:110px 0 70px!important}
+  .hero-center-img{display:none!important}
+  .motion-ribbon{display:none!important}
+  .scroll-section{padding:64px 0!important}
+  .section-eyebrow{margin-bottom:28px!important}
+  .info-bio{margin-top:24px!important}
+  .contact-grid{margin-top:28px!important}
+  .contact-col,.skill-column{padding:24px 0!important}
+  .cyber-project-row{padding:24px 0!important;gap:16px!important}
+  .project-media img{object-fit:contain!important;background:#f3ead9}
+  .skills-grid{margin-top:28px!important}
+}
