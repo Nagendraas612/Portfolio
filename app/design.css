@@ -238,3 +238,26 @@ button[type=submit]:hover{background:#2563eb!important;color:#fff!important}
 .footer-giant{line-height:1.12;padding-bottom:.06em;overflow:visible}
 .hero-word{line-height:1.08;padding-bottom:.05em}
 .footer-giant{margin-top:26px;margin-bottom:22px;transform:translateY(-14px)}
+
+/* ===== Mobile alignment pass ===== */
+@media(max-width:700px){
+  .section-inner{padding-left:20px!important;padding-right:20px!important}
+  .hero{min-height:165svh}
+  .hero-sticky-inner{padding-top:13vh!important;padding-left:20px!important;padding-right:20px!important}
+  .hero-eyebrow{margin-bottom:22px}
+  .hero-word{font-size:17.5vw!important}
+  .hero-phrase{font-size:1.9rem!important;margin-top:18px!important}
+  .hero-ctas{display:flex!important;flex-direction:column!important;gap:12px!important;margin-top:28px!important}
+  .hero-cta{width:100%!important;text-align:center!important;padding:16px 20px!important}
+  .motion-ribbon{opacity:.16!important}
+  .cyber-project-row{transform:none!important}
+  .footer-giant{font-size:10.6vw!important;margin:34px 0 10px!important;white-space:nowrap}
+  .footer-inner{padding-left:20px!important;padding-right:20px!important}
+  .global-footer{padding-bottom:96px!important}
+  .contact-grid{margin-top:40px!important}
+  .skills-intro-text,.info-role,.contact-big{font-size:2.1rem!important;line-height:1.12!important}
+}
+@media(max-width:700px){
+  .hero-word{font-size:15.8vw!important}
+  .hero-cta{justify-content:center!important}
+}
